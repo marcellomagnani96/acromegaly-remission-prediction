@@ -1,0 +1,22 @@
+name: ML_acromegaly
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13.9
+  - pip
+  - pip:
+      - numpy==2.3.5
+      - pandas==2.3.3
+      - scikit-learn==1.7.2
+      - scipy==1.16.3
+      - statsmodels==0.14.5
+      - joblib==1.5.2
+      - pyyaml==6.0.3
+      - openpyxl==3.1.5
+      - matplotlib==3.10.6
+      - seaborn==0.13.2
+      - tqdm==4.67.1
+      - xgboost==3.2.0
+      - lightgbm==4.6.0
+      - catboost==1.2.10

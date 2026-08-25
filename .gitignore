@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+
+# Patient-level data and run outputs are not versioned
+data/
+results/
+model/

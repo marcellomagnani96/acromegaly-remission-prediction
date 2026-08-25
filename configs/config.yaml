@@ -1,0 +1,60 @@
+
+project:
+  name: "acromegaly_biochemical_remission_prediction"
+  version: "1.0"
+  random_seed: 42
+
+paths:
+  data_file: "data/acro_v3_4_3.csv"
+  results_dir: "results/"
+
+data:
+  target_col: "Biochemical remission"
+  # Target encoding:
+  #   1 = Biochemical remission
+  #   0 = No biochemical remission / persistent hypersecretion
+  # Clinical endpoint: Biochemical remission (positive class = 1)
+  
+  
+  features:
+    continuous:
+      - "Age"
+    
+    ordinal:  # Treated as numeric (not one-hot encoded)
+      - "Duration of medical treatment"  # 0-3 (0 = no treatment, 1 = < 6 months, 2 = 6-12 months, 3 = > 12 months)
+    
+    binary:  # 0/1
+      - "Sex"                # 0=F, 1=M
+      - "Size"               # 0 = microadenoma (<10mm), 1 = macroadenoma (>=10mm)
+      - "Any prior surgical treatment" # 0 = No, 1 = Yes
+      - "KNOSP"             # 0=grade 0-2, 1=grade 3-4
+    
+
+# Model configuration
+model:
+  
+  estimator:
+    solver: "saga"
+    penalty: "elasticnet"
+    class_weight: null
+    max_iter: 5000
+
+  # Grid search space for Nested CV
+  param_grid:
+    C: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+    l1_ratio: [0.0]
+
+
+  final_params_source: "model/model_manifest.json"
+
+# Cross-validation settings
+cv:
+  n_outer_folds: 5
+  n_inner_folds: 3
+  scoring: "neg_log_loss"
+
+# Bootstrap settings for confidence intervals
+bootstrap:
+  n_iterations: 1000
+  ci_percentiles: [2.5, 97.5]
+
